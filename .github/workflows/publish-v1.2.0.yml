@@ -7,11 +7,12 @@ on:
     paths:
       - ".github/workflows/publish-v1.2.0.yml"
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   publish-release:
+    permissions:
+      contents: write
     if: github.repository == 'samusa099/hcc-analytics-bd' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5

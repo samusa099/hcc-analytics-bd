@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 concurrency:
   group: codeql-${{ github.workflow }}-${{ github.ref }}
@@ -19,6 +18,9 @@ concurrency:
 
 jobs:
   analyze:
+    permissions:
+      contents: read
+      security-events: write
     name: Analyze Python
     runs-on: ubuntu-24.04
     timeout-minutes: 30
